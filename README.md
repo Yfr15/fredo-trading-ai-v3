@@ -62,3 +62,8 @@ To use the public Binance Spot aggregate-trade WebSocket (no API key required fo
 Supported initial symbols: BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, ADAUSDT, LINKUSDT. These are **Binance Spot reference prices, not Pocket Option OTC quotes**. No stocks, forex, or broker OTC instruments are included in this feed. No API key, broker login, or order endpoint is used. A disconnected or stale stream must display WAIT.
 
 The default mode remains synthetic demo until `DATA_MODE=binance` is explicitly set. Do not use synthetic demo results as live-market evidence. This feed integration is read-only and is not a trading recommendation.
+
+
+## Fredo Quantum Strategy Lab
+
+The Fredo Quantum research module classifies recent market conditions (trending, ranging, choppy, high volatility, mixed), compares four fixed candidate strategies on the first 60% of the collected candle sample, selects the strongest eligible candidate by training expectancy, and evaluates it on the untouched final 40%. It reports training results, out-of-sample trade count, expectancy, net units, drawdown and the assumed payout break-even win rate. It requires DATA_MODE=binance and at least 100 completed candles; it refuses synthetic demo and unverified provider feeds. This is a research screen only, not a validated predictive system, not a signal subscription, and not an execution engine. A small or positive sample is not evidence of future profitability. Run `npm test` to include its validation tests.
